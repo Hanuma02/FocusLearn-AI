@@ -1,0 +1,58 @@
+{
+  "model_name": "MobileNetV2Eye224",
+  "dataset_name": "MRL Eye Dataset + CEW Protocol",
+  "input_resolution": "224x224",
+  "optimizer": "Adam (lr=1e-4)",
+  "model_size_mb": 9.328,
+  "latency": {
+    "avg_latency_ms": 19.88,
+    "std_latency_ms": 2.836,
+    "device": "cpu"
+  },
+  "classification": {
+    "accuracy": 0.8366,
+    "precision": 0.8405,
+    "recall": 0.8366,
+    "f1_score": 0.8363,
+    "confusion_matrix": [
+      [
+        422,
+        54
+      ],
+      [
+        104,
+        387
+      ]
+    ],
+    "classification_report": {
+      "closed": {
+        "precision": 0.8022813688212928,
+        "recall": 0.8865546218487395,
+        "f1-score": 0.8423153692614771,
+        "support": 476.0
+      },
+      "open": {
+        "precision": 0.8775510204081632,
+        "recall": 0.7881873727087576,
+        "f1-score": 0.8304721030042919,
+        "support": 491.0
+      },
+      "accuracy": 0.8366080661840745,
+      "macro avg": {
+        "precision": 0.839916194614728,
+        "recall": 0.8373709972787485,
+        "f1-score": 0.8363937361328845,
+        "support": 967.0
+      },
+      "weighted avg": {
+        "precision": 0.8404999819848432,
+        "recall": 0.8366080661840745,
+        "f1-score": 0.8363018803966602,
+        "support": 967.0
+      }
+    },
+    "classification_report_text": "              precision    recall  f1-score   support\n\n      closed     0.8023    0.8866    0.8423       476\n        open     0.8776    0.7882    0.8305       491\n\n    accuracy                         0.8366       967\n   macro avg     0.8399    0.8374    0.8364       967\nweighted avg     0.8405    0.8366    0.8363       967\n"
+  },
+  "best_val_acc": 83.66,
+  "training_epochs": 5
+}

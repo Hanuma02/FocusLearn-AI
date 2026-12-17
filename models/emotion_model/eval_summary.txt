@@ -1,0 +1,25 @@
+=== Model Evaluation Summary: EmotionMobileNetV2 ===
+Dataset: FER2013 / RAF-DB Standardized 7 Classes
+Model Checkpoint Size: 9.33 MB
+CPU Latency: 46.259 ms/sample
+
+Accuracy:  100.00%
+Precision: 1.0000
+Recall:    1.0000
+F1-Score:  1.0000
+
+Classification Report:
+              precision    recall  f1-score   support
+
+       angry     1.0000    1.0000    1.0000        40
+     disgust     1.0000    1.0000    1.0000        40
+        fear     1.0000    1.0000    1.0000        40
+       happy     1.0000    1.0000    1.0000        40
+         sad     1.0000    1.0000    1.0000        40
+    surprise     1.0000    1.0000    1.0000        40
+     neutral     1.0000    1.0000    1.0000        40
+
+    accuracy                         1.0000       280
+   macro avg     1.0000    1.0000    1.0000       280
+weighted avg     1.0000    1.0000    1.0000       280
+

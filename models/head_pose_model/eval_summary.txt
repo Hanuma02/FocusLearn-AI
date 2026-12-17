@@ -1,0 +1,27 @@
+=== Model Evaluation Summary: HeadPoseMobileNet ===
+Dataset: 300W-LP / AFLW2000-3D Protocol
+Model Checkpoint Size: 9.953 MB
+CPU Latency: 10.82 ms/sample
+
+Accuracy:  92.67%
+Precision: 0.9334
+Recall:    0.9267
+F1-Score:  0.9217
+
+Classification Report:
+                precision    recall  f1-score   support
+
+facing_forward     1.0000    0.6250    0.7692        24
+  looking_left     0.9375    1.0000    0.9677        45
+ looking_right     0.8627    0.9778    0.9167        45
+    looking_up     1.0000    1.0000    1.0000        22
+  looking_down     0.9286    0.9286    0.9286        14
+
+      accuracy                         0.9267       150
+     macro avg     0.9458    0.9063    0.9164       150
+  weighted avg     0.9334    0.9267    0.9217       150
+
+Mean Absolute Error (MAE): 3.6379
+Mean Angular Error:        3.64°
+Mean Squared Error (MSE):  28.7122
+Per-Axis MAE:              {'yaw': 1.9, 'pitch': 1.212, 'roll': 7.801}

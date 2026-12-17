@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FocusLearn AI — Intelligent Student Focus & Productivity System</title>
+  
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+
+  <!-- Lucide Icons & Chart.js -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <div id="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <a href="#" class="brand-logo">
+          <i data-lucide="compass" style="color: var(--accent); width: 20px; height: 20px;"></i>
+          <span>FocusLearn AI</span>
+        </a>
+        <span class="brand-badge">Pro</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-title">Core System</div>
+        <a class="nav-item active" data-view="overview">
+          <i data-lucide="layout-dashboard"></i>
+          <span>Overview</span>
+        </a>
+        <a class="nav-item" data-view="sessions">
+          <i data-lucide="timer"></i>
+          <span>Study Sessions</span>
+        </a>
+        <a class="nav-item" data-view="monitoring">
+          <i data-lucide="scan-face"></i>
+          <span>AI Monitoring</span>
+        </a>
+        <a class="nav-item" data-view="focus-manager">
+          <i data-lucide="shield-alert"></i>
+          <span>Focus Manager</span>
+        </a>
+
+        <div class="nav-section-title">Growth & Habits</div>
+        <a class="nav-item" data-view="planner">
+          <i data-lucide="calendar"></i>
+          <span>Study Planner</span>
+        </a>
+        <a class="nav-item" data-view="coach">
+          <i data-lucide="sparkles"></i>
+          <span>AI Focus Coach</span>
+        </a>
+        <a class="nav-item" data-view="analytics">
+          <i data-lucide="bar-chart-2"></i>
+          <span>Analytics</span>
+        </a>
+        <a class="nav-item" data-view="achievements">
+          <i data-lucide="award"></i>
+          <span>Achievements</span>
+        </a>
+        <a class="nav-item" data-view="journal">
+          <i data-lucide="book-open"></i>
+          <span>Focus Journal</span>
+        </a>
+
+        <div class="nav-section-title">Preferences</div>
+        <a class="nav-item" data-view="settings">
+          <i data-lucide="settings"></i>
+          <span>Settings</span>
+        </a>
+
+        <div class="nav-section-title">Administration</div>
+        <a class="nav-item" data-view="admin">
+          <i data-lucide="shield-alert"></i>
+          <span>Admin & Alerts</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-snippet">
+          <div class="user-avatar" id="sidebar-user-avatar">A</div>
+          <div class="user-name-label" id="sidebar-user-name">Alex Mercer</div>
+        </div>
+        <button class="btn-icon" id="logout-btn" title="Sign out">
+          <i data-lucide="log-out" style="width: 16px; height: 16px;"></i>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+      <!-- Top Bar -->
+      <header class="top-bar">
+        <div class="page-title-wrap">
+          <h1 id="top-bar-title">Overview Dashboard</h1>
+        </div>
+        <div class="top-bar-actions">
+          <button class="btn btn-outline btn-sm" id="launch-deep-focus-btn">
+            <i data-lucide="maximize-2"></i>
+            <span>Deep Focus</span>
+          </button>
+          <button class="btn-icon" id="theme-toggle-btn" title="Toggle theme">
+            <i data-lucide="moon" style="width: 18px; height: 18px;"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- Content Viewport -->
+      <main class="content-viewport">
+
+        <!-- 1. OVERVIEW DASHBOARD VIEW -->
+        <section class="app-view active" id="view-overview">
+          <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 20px;">
+            <div>
+              <div style="font-size: 0.8rem; color: var(--text-muted); font-weight: 500;" id="dash-date">FocusLearn AI Session</div>
+              <h2 style="font-size: 1.35rem; font-weight: 700; color: var(--text-primary);">Welcome back, <span id="dash-username">Student</span></h2>
+            </div>
+            <button class="btn btn-primary" onclick="App.navigate('sessions')">
+              <i data-lucide="play"></i> Start Study Session
+            </button>
+          </div>
+
+          <!-- Metrics Strip -->
+          <div class="grid-cols-4">
+            <div class="metric-box">
+              <div class="metric-label">Today's Focus Time</div>
+              <div class="metric-value" id="metric-today-study">0m</div>
+              <div class="metric-sub">Dedicated learning duration</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Completed Sessions</div>
+              <div class="metric-value" id="metric-today-sessions">0</div>
+              <div class="metric-sub">Focused sprints today</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Weekly Volume</div>
+              <div class="metric-value" id="metric-week-hours">0h</div>
+              <div class="metric-sub">Cumulative study hours</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Remaining Tasks</div>
+              <div class="metric-value" id="metric-pending-tasks">0</div>
+              <div class="metric-sub">Active goals in planner</div>
+            </div>
+          </div>
+
+          <!-- Charts & Actions Grid -->
+          <div class="grid-cols-2">
+            <!-- Weekly Distribution Chart -->
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title"><i data-lucide="activity"></i> Weekly Study Distribution</div>
+                <span class="badge badge-neutral">Last 7 Days</span>
+              </div>
+              <div style="height: 220px; position: relative;">
+                <canvas id="dash-weekly-chart"></canvas>
+              </div>
+            </div>
+
+            <!-- Focus Recommendations -->
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title"><i data-lucide="sparkles"></i> Focus Improvement Engine</div>
+                <span class="badge badge-success">Active Insights</span>
+              </div>
+              <div id="dash-recommendations-list">
+                <!-- Dynamically populated -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Pending Tasks & Recent Sessions -->
+          <div class="grid-cols-2">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title"><i data-lucide="check-square"></i> Upcoming Study Tasks</div>
+                <button class="btn btn-sm btn-outline" onclick="App.navigate('planner')">View Planner</button>
+              </div>
+              <div id="dash-pending-tasks-list">
+                <!-- Dynamically populated -->
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title"><i data-lucide="history"></i> Recent Sessions</div>
+                <button class="btn btn-sm btn-outline" onclick="App.navigate('sessions')">All Sessions</button>
+              </div>
+              <div class="table-container">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Date</th>
+                      <th>Subject</th>
+                      <th>Duration</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="dash-recent-sessions-body">
+                    <!-- Dynamically populated -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. STUDY SESSIONS VIEW -->
+        <section class="app-view" id="view-sessions">
+          <div class="grid-cols-2">
+            <!-- Session Timer Widget (Problem 2 Fix: Always stays visible!) -->
+            <div class="timer-container" id="session-active-card">
+              <span class="badge badge-success" id="session-mode-badge" style="margin-bottom: 8px;">Focus Sprint</span>
+              <div class="timer-countdown" id="timer-display">25:00</div>
+              <div class="timer-controls">
+                <button class="btn btn-primary" id="start-session-btn" style="padding: 8px 18px;">
+                  <i data-lucide="play"></i> Start Session
+                </button>
+                <button class="btn btn-secondary" id="pause-session-btn" style="display: none;">
+                  <i data-lucide="pause"></i> Pause
+                </button>
+                <button class="btn btn-danger" id="end-session-btn" style="display: none;">
+                  <i data-lucide="square"></i> End Session
+                </button>
+                <button class="btn btn-outline" id="start-smart-break-btn">
+                  <i data-lucide="coffee"></i> <span id="break-btn-text">5m Break</span>
+                </button>
+              </div>
+              <div id="break-overtime-banner" style="display: none; background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.4); border-radius: var(--radius-sm); padding: 8px 12px; margin-top: 12px; font-size: 0.82rem; color: #ef4444; text-align: center;">
+                <span id="break-overtime-text">⚠️ Break Expired! You have been away for 0 min.</span>
+              </div>
+            </div>
+
+            <!-- Session Configuration Form -->
+            <div class="card" id="session-config-card">
+              <div class="card-header">
+                <div class="card-title"><i data-lucide="sliders"></i> Session Setup</div>
+              </div>
+              <div class="form-group">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                  <label class="form-label" style="margin-bottom: 0;">Subject</label>
+                  <!-- Problem 6 Fix: Add Subject Button -->
+                  <button type="button" class="btn btn-sm btn-outline" id="open-add-subject-modal-btn">
+                    <i data-lucide="plus"></i> Add Subject
+                  </button>
+                </div>
+                <select class="form-select" id="session-subject-select" style="margin-top: 6px;">
+                  <option value="">General Study (No Subject)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Specific Task (Optional)</label>
+                <select class="form-select" id="session-task-select">
+                  <option value="">No specific task</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Study Duration (Minutes)</label>
+                <input type="number" class="form-input" id="session-duration-input" value="25" min="1" max="180">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Break Duration (Minutes)</label>
+                <input type="number" class="form-input" id="session-break-duration-input" value="5" min="1" max="60">
+              </div>
+            </div>
+          </div>
+
+          <!-- Session History Table -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><i data-lucide="table"></i> Study Session Logs</div>
+            </div>
+            <div class="table-container">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Date & Time</th>
+                    <th>Subject</th>
+                    <th>Duration</th>
+                    <th>Distractions</th>
+                    <th>Focus Rating</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="session-history-table-body">
+                  <!-- Dynamically populated -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. AI MONITORING VIEW -->
+        <section class="app-view" id="view-monitoring">
+          <div class="grid-cols-2">
+            <!-- Webcam Monitoring Panel -->
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title"><i data-lucide="camera"></i> Computer Vision Pipeline</div>
+                <span class="badge badge-neutral" id="camera-status-badge">Paused</span>
+              </div>
+              <div style="width: 100%; height: 260px; background: #000; border-radius: var(--radius-md); overflow: hidden; position: relative; margin-bottom: 14px; display: flex; align-items: center; justify-content: center;">
+                <video id="webcam-video" autoplay playsinline muted style="width: 100%; height: 100%; object-fit: cover;"></video>
+                <div style="position: absolute; bottom: 10px; left: 10px; background: rgba(0,0,0,0.65); padding: 4px 8px; border-radius: 4px; color: #fff; font-size: 0.72rem;">
+                  Privacy Guarantee: Processed locally in memory. No video is recorded or stored.
+                </div>
+              </div>
+              <div style="display: flex; gap: 10px;">
+                <button class="btn btn-primary" id="toggle-camera-btn">
+                  <i data-lucide="video"></i> Enable Camera
+                </button>
+                <button class="btn btn-outline" id="calibrate-btn">
+                  <i data-lucide="crosshair"></i> Calibrate Neutral
+                </button>
+              </div>
+            </div>
+
+            <!-- Realtime Indicators & Sliding Window Status -->
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title" style="display: flex; align-items: center; gap: 8px;">
+                  <span class="pulse-dot" id="telemetry-pulse"></span>
+                  <i data-lucide="gauge"></i> Multimodal Signals
+                </div>
+                <span class="badge badge-success" id="focus-state-badge">Likely engaged</span>
+              </div>
+
+              <div style="display: flex; flex-direction: column; gap: 12px; font-size: 0.85rem;">
+                <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--border-subtle); padding-bottom: 8px;">
+                  <span style="color: var(--text-secondary);">Face Tracking</span>
+                  <strong id="face-status-label" style="color: var(--text-muted);">Ready</strong>
+                </div>
+                <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--border-subtle); padding-bottom: 8px;">
+                  <span style="color: var(--text-secondary);">Gaze & Head Pose</span>
+                  <strong id="gaze-direction-label" style="color: var(--text-primary);">Centered</strong>
+                </div>
+                <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--border-subtle); padding-bottom: 8px;">
+                  <span style="color: var(--text-secondary);">Eye State</span>
+                  <strong id="eye-state-label" style="color: var(--success); transition: color 0.2s ease;">Open</strong>
+                </div>
+                <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--border-subtle); padding-bottom: 8px;">
+                  <span style="color: var(--text-secondary);">Facial Emotion</span>
+                  <div style="text-align: right;">
+                    <strong id="emotion-status-label" style="color: var(--text-muted);">Camera Off</strong>
+                    <div id="emotion-badge-container" style="display: none; gap: 4px; justify-content: flex-end; margin-top: 3px;">
+                      <span class="badge badge-neutral" id="emotion-class-badge" style="font-size: 0.72rem; padding: 2px 8px;">NEUTRAL</span>
+                      <span class="badge badge-neutral" id="emotion-affect-badge" style="font-size: 0.72rem; padding: 2px 8px;">Calm Focused Attention</span>
+                    </div>
+                  </div>
+                </div>
+                <!-- 7-Class Emotion Probability Distribution -->
+                <div id="emotion-distribution-bars" style="display: none; flex-direction: column; gap: 4px; background: var(--bg-secondary); padding: 8px; border-radius: var(--radius-sm); font-size: 0.75rem;">
+                  <div style="display: flex; justify-content: space-between; color: var(--text-muted); font-size: 0.72rem; margin-bottom: 2px;">
+                    <span>Emotion Breakdown:</span>
+                    <span id="emotion-model-type-tag" style="font-family: monospace;">AI Classifier</span>
+                  </div>
+                  <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center;">
+                    <div class="emotion-bar-col" data-emotion="angry">
+                      <div style="height: 28px; background: var(--bg-tertiary); border-radius: 2px; position: relative; overflow: hidden; display: flex; align-items: flex-end;">
+                        <div class="bar-fill" style="width: 100%; height: 0%; background: #ef4444; transition: height 0.3s;"></div>
+                      </div>
+                      <span style="font-size: 0.65rem; color: var(--text-secondary);">Ang</span>
+                    </div>
+                    <div class="emotion-bar-col" data-emotion="disgust">
+                      <div style="height: 28px; background: var(--bg-tertiary); border-radius: 2px; position: relative; overflow: hidden; display: flex; align-items: flex-end;">
+                        <div class="bar-fill" style="width: 100%; height: 0%; background: #f97316; transition: height 0.3s;"></div>
+                      </div>
+                      <span style="font-size: 0.65rem; color: var(--text-secondary);">Dis</span>
+                    </div>
+                    <div class="emotion-bar-col" data-emotion="fear">
+                      <div style="height: 28px; background: var(--bg-tertiary); border-radius: 2px; position: relative; overflow: hidden; display: flex; align-items: flex-end;">
+                        <div class="bar-fill" style="width: 100%; height: 0%; background: #a855f7; transition: height 0.3s;"></div>
+                      </div>
+                      <span style="font-size: 0.65rem; color: var(--text-secondary);">Fear</span>
+                    </div>
+                    <div class="emotion-bar-col" data-emotion="happy">
+                      <div style="height: 28px; background: var(--bg-tertiary); border-radius: 2px; position: relative; overflow: hidden; display: flex; align-items: flex-end;">
+                        <div class="bar-fill" style="width: 100%; height: 0%; background: #22c55e; transition: height 0.3s;"></div>
+                      </div>
+                      <span style="font-size: 0.65rem; color: var(--text-secondary);">Hap</span>
+                    </div>
+                    <div class="emotion-bar-col" data-emotion="sad">
+                      <div style="height: 28px; background: var(--bg-tertiary); border-radius: 2px; position: relative; overflow: hidden; display: flex; align-items: flex-end;">
+                        <div class="bar-fill" style="width: 100%; height: 0%; background: #3b82f6; transition: height 0.3s;"></div>
+                      </div>
+                      <span style="font-size: 0.65rem; color: var(--text-secondary);">Sad</span>
+                    </div>
+                    <div class="emotion-bar-col" data-emotion="surprise">
+                      <div style="height: 28px; background: var(--bg-tertiary); border-radius: 2px; position: relative; overflow: hidden; display: flex; align-items: flex-end;">
+                        <div class="bar-fill" style="width: 100%; height: 0%; background: #eab308; transition: height 0.3s;"></div>
+                      </div>
+                      <span style="font-size: 0.65rem; color: var(--text-secondary);">Sur</span>
+                    </div>
+                    <div class="emotion-bar-col" data-emotion="neutral">
+                      <div style="height: 28px; background: var(--bg-tertiary); border-radius: 2px; position: relative; overflow: hidden; display: flex; align-items: flex-end;">
+                        <div class="bar-fill" style="width: 100%; height: 0%; background: #64748b; transition: height 0.3s;"></div>
+                      </div>
+                      <span style="font-size: 0.65rem; color: var(--text-secondary);">Neu</span>
+                    </div>
+                  </div>
+                </div>
+                <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--border-subtle); padding-bottom: 8px;">
+                  <span style="color: var(--text-secondary);">Objects</span>
+                  <strong id="detected-objects-label" style="color: var(--text-secondary);">No phone detected</strong>
+                </div>
+                <div style="display: flex; justify-content: space-between;">
+                  <span style="color: var(--text-secondary);">Active Desktop Application</span>
+                  <strong id="active-app-label" style="color: var(--text-primary);">Loading active window...</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ambient Voice & Speech Focus Analysis -->
+          <div class="card" style="margin-bottom: 24px;">
+            <div class="card-header">
+              <div class="card-title" style="display: flex; align-items: center; gap: 8px;">
+                <i data-lucide="mic"></i> Ambient Voice & Speech Focus Analysis
+              </div>
+              <span class="badge badge-neutral" id="voice-status-badge">Microphone Inactive</span>
+            </div>
+            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 14px;">
+              Analyzes ambient speech during study sessions using semantic classification to verify academic discussion vs. non-study distraction.
+            </p>
+            <div class="grid-cols-2">
+              <div>
+                <div style="display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap;">
+                  <button class="btn btn-primary" id="toggle-voice-btn" type="button">
+                    <i data-lucide="mic"></i> Start Voice Focus Monitor
+                  </button>
+                  <button class="btn btn-outline" id="test-voice-sample-btn" type="button">
+                    <i data-lucide="play"></i> Test Sample Analysis
+                  </button>
+                </div>
+                <div style="background: var(--bg-hover); padding: 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); min-height: 80px;">
+                  <div style="font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); font-weight: 600; margin-bottom: 4px;">Live Spoken Transcript</div>
+                  <div id="speech-transcript-preview" style="font-size: 0.85rem; color: var(--text-secondary); font-style: italic;">
+                    Microphone is paused. Click "Start Voice Focus Monitor" to detect spoken conversation.
+                  </div>
+                </div>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 10px; font-size: 0.85rem;">
+                <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--border-subtle); padding-bottom: 6px;">
+                  <span style="color: var(--text-secondary);">Speech Classification</span>
+                  <strong id="voice-classification-label" style="color: var(--text-muted);">Idle</strong>
+                </div>
+                <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--border-subtle); padding-bottom: 6px;">
+                  <span style="color: var(--text-secondary);">Focus Assessment</span>
+                  <span class="badge badge-neutral" id="voice-distraction-badge">No active speech</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--border-subtle); padding-bottom: 6px;">
+                  <span style="color: var(--text-secondary);">Matched Academic Lexicon</span>
+                  <span id="voice-academic-hits" style="color: var(--text-primary); font-weight: 600;">None</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--border-subtle); padding-bottom: 6px;">
+                  <span style="color: var(--text-secondary);">Matched Distraction Lexicon</span>
+                  <span id="voice-distraction-hits" style="color: var(--danger); font-weight: 600;">None</span>
+                </div>
+                <div style="display: flex; justify-content: space-between;">
+                  <span style="color: var(--text-secondary);">Ambient Acoustic Sound</span>
+                  <span id="ambient-sound-label" style="color: var(--text-primary); font-weight: 600;">Normal Study Environment</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Application Classification & Rules (Problem 4 Fix: Proper Category & Action selection) -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><i data-lucide="shield-check"></i> Application Classification Rules</div>
+            </div>
+            <div class="grid-cols-3" style="display: grid; grid-template-columns: 2fr 1.5fr 1.5fr; gap: 12px; margin-bottom: 16px;">
+              <div class="form-group">
+                <label class="form-label">Process Pattern / Keyword</label>
+                <input type="text" class="form-input" id="rule-process-input" placeholder="e.g. whatsapp, discord.exe, deadshot.io">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Category</label>
+                <select class="form-select" id="rule-category-select">
+                  <!-- Populated from DB -->
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Rule Action</label>
+                <select class="form-select" id="rule-type-select">
+                  <option value="blacklist">Restricted (Trigger Alarm)</option>
+                  <option value="whitelist">Approved Study App</option>
+                  <option value="neutral">Neutral / Informational</option>
+                </select>
+              </div>
+            </div>
+            <div style="display: flex; justify-content: flex-end; margin-bottom: 16px;">
+              <button class="btn btn-primary" id="add-app-rule-btn">Add Application Rule</button>
+            </div>
+            <div id="app-rules-list">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. FOCUS MANAGER & DEEP FOCUS VIEW -->
+        <section class="app-view" id="view-focus-manager">
+          <div class="grid-cols-2">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title"><i data-lucide="target"></i> Deep Focus Mode Configuration</div>
+              </div>
+              <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 14px;">
+                Deep Focus Mode locks out distraction surfaces, provides a full-screen study sanctuary, and records sustained concentration periods.
+              </p>
+              <div class="form-group">
+                <label class="form-label">Restricted Applications (comma-separated)</label>
+                <input type="text" class="form-input" id="settings-restricted-apps" value="Discord,Steam,Spotify,Telegram,WhatsApp,Netflix">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Restricted Websites (comma-separated)</label>
+                <input type="text" class="form-input" id="settings-restricted-urls" value="youtube.com,twitter.com,x.com,instagram.com,reddit.com">
+              </div>
+              <div style="margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 8px;">
+                <label style="display: flex; align-items: center; gap: 10px; font-size: 0.85rem; cursor: pointer;">
+                  <input type="checkbox" id="hard-app-block-toggle" checked>
+                  <span><strong>Hard App Blocking:</strong> Automatically minimize restricted desktop applications (WhatsApp, Discord, Steam, games) when launched during study.</span>
+                </label>
+                <label style="display: flex; align-items: center; gap: 10px; font-size: 0.85rem; cursor: pointer;">
+                  <input type="checkbox" id="admin-alerts-toggle" checked>
+                  <span><strong>Admin & Supervisor Alarms:</strong> Dispatch high-severity alert logs and notifications on persistent distractions.</span>
+                </label>
+              </div>
+              <button class="btn btn-primary" id="save-deep-focus-settings-btn" style="margin-top: 14px;">Save Configurations</button>
+            </div>
+
+            <!-- Smart Break Routine -->
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title"><i data-lucide="coffee"></i> Smart Restorative Breaks</div>
+              </div>
+              <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 14px;">
+                FocusLearn AI treats breaks as cognitive investments, offering evidence-based micro-activities:
+              </p>
+              <div style="display: flex; flex-direction: column; gap: 10px; font-size: 0.82rem;">
+                <div style="padding: 10px; background: var(--bg-hover); border-radius: var(--radius-sm);">
+                  <strong>20-20-20 Eye Rest:</strong> Shift gaze to an object 20 feet away for 20 seconds.
+                </div>
+                <div style="padding: 10px; background: var(--bg-hover); border-radius: var(--radius-sm);">
+                  <strong>Hydration:</strong> Drink a full glass of water to replenish mental alertness.
+                </div>
+                <div style="padding: 10px; background: var(--bg-hover); border-radius: var(--radius-sm);">
+                  <strong>Shoulder Roll & Neck Tilt:</strong> Alleviate physical tension from sustained study posture.
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. STUDY PLANNER VIEW -->
+        <section class="app-view" id="view-planner">
+          <div class="card" style="margin-bottom: 24px;">
+            <div class="card-header">
+              <div class="card-title"><i data-lucide="calendar-plus"></i> Generate Intelligent Study Schedule</div>
+            </div>
+            <form id="generate-plan-form">
+              <div class="grid-cols-2">
+                <div class="form-group">
+                  <label class="form-label">Plan Title / Goal</label>
+                  <input type="text" class="form-input" id="plan-title-input" placeholder="e.g. Data Structures Midterm Prep" required>
+                </div>
+                <div class="form-group">
+                  <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <label class="form-label" style="margin-bottom: 0;">Associated Subject</label>
+                    <button type="button" class="btn btn-sm btn-outline" id="open-add-subject-planner-btn">
+                      <i data-lucide="plus"></i> Add Subject
+                    </button>
+                  </div>
+                  <select class="form-select" id="plan-subject-select" style="margin-top: 6px;">
+                    <option value="">General Subject</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid-cols-4">
+                <div class="form-group">
+                  <label class="form-label">Difficulty</label>
+                  <select class="form-select" id="plan-difficulty-select">
+                    <option value="easy">Easy (Fundamentals)</option>
+                    <option value="medium" selected>Medium (Standard)</option>
+                    <option value="hard">Hard (Advanced / Rigorous)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Available Hours / Day</label>
+                  <input type="number" class="form-input" id="plan-hours-input" value="2.0" step="0.5" min="0.5" max="10">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Target Deadline</label>
+                  <input type="date" class="form-input" id="plan-deadline-input">
+                </div>
+                <div class="form-group" style="justify-content: flex-end; padding-bottom: 8px;">
+                  <label style="display: flex; align-items: center; gap: 8px; font-size: 0.8rem; cursor: pointer;">
+                    <input type="checkbox" id="plan-revision-check" checked>
+                    <span>Include Spaced Revisions</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Chapters or Topics (One per line)</label>
+                <textarea class="form-textarea" id="plan-topics-textarea" placeholder="Arrays & Linked Lists&#10;Stacks & Queues&#10;Trees & Graphs&#10;Dynamic Programming"></textarea>
+              </div>
+
+              <div style="display: flex; justify-content: flex-end;">
+                <button type="submit" class="btn btn-primary">
+                  <i data-lucide="sparkles"></i> Generate Study Schedule
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Existing Study Plans Container -->
+          <div id="planner-schedules-container">
+            <!-- Dynamically populated -->
+          </div>
+        </section>
+
+        <!-- 6. AI FOCUS COACH VIEW -->
+        <section class="app-view" id="view-coach">
+          <div class="card" style="margin-bottom: 24px;">
+            <div class="card-header">
+              <div class="card-title"><i data-lucide="sparkles"></i> AI Focus Improvement Engine</div>
+              <span class="badge badge-success">Evidence-Based</span>
+            </div>
+            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 12px;">
+              The Focus Engine detects subtle patterns across your sessions (such as evening fatigue or frequent app switches) and offers proactive, actionable strategies.
+            </p>
+          </div>
+
+          <!-- Coach Recommendations List -->
+          <div id="coach-recommendations-view-list">
+            <!-- Dynamically populated -->
+          </div>
+        </section>
+
+        <!-- 7. ANALYTICS VIEW -->
+        <section class="app-view" id="view-analytics">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <div>
+              <h2 style="font-size: 1.15rem; font-weight: 700; color: var(--text-primary);">Personal Analytics & Habits</h2>
+              <div style="font-size: 0.8rem; color: var(--text-muted);">Objective measurements grounded in actual session data</div>
+            </div>
+            <div style="display: flex; gap: 10px; align-items: center;">
+              <select class="form-select" id="analytics-range-select" style="width: 140px;">
+                <option value="7">Last 7 Days</option>
+                <option value="14" selected>Last 14 Days</option>
+                <option value="30">Last 30 Days</option>
+              </select>
+              <!-- Problem 5: Direct PDF Report Button -->
+              <button class="btn btn-primary btn-sm" onclick="SettingsManager.generatePDFReport()">
+                <i data-lucide="file-text"></i> PDF Report
+              </button>
+            </div>
+          </div>
+
+          <div class="grid-cols-4">
+            <div class="metric-box">
+              <div class="metric-label">Total Time Studied</div>
+              <div class="metric-value" id="ana-total-study">0m</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Daily Average</div>
+              <div class="metric-value" id="ana-avg-study">0m</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Distraction Indicators</div>
+              <div class="metric-value" id="ana-total-distractions">0</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Interruption Rate</div>
+              <div class="metric-value" id="ana-distraction-rate">0/hr</div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom: 20px;">
+            <div class="card-header">
+              <div class="card-title"><i data-lucide="trending-up"></i> Study Duration Trend</div>
+            </div>
+            <div style="height: 240px; position: relative;">
+              <canvas id="analytics-daily-chart"></canvas>
+            </div>
+          </div>
+
+          <div class="grid-cols-2">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title"><i data-lucide="pie-chart"></i> Subject-Wise Allocation</div>
+              </div>
+              <div style="height: 220px; position: relative;">
+                <canvas id="analytics-subject-chart"></canvas>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title"><i data-lucide="alert-circle"></i> Distraction Breakdown</div>
+              </div>
+              <div style="height: 220px; position: relative;">
+                <canvas id="analytics-distraction-chart"></canvas>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. ACHIEVEMENTS VIEW -->
+        <section class="app-view" id="view-achievements">
+          <div class="grid-cols-3" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px;">
+            <div class="metric-box">
+              <div class="metric-label">Current Study Streak</div>
+              <div class="metric-value" id="ach-current-streak">0 Days</div>
+              <div class="metric-sub">Consecutive study days</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Focus Points</div>
+              <div class="metric-value" id="ach-total-points">0</div>
+              <div class="metric-sub">Earned via deep work</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Unlocked Milestones</div>
+              <div class="metric-value" id="ach-unlocked-count">0/7</div>
+              <div class="metric-sub">Meaningful habits rewarded</div>
+            </div>
+          </div>
+
+          <div class="grid-cols-2" id="achievements-grid">
+            <!-- Dynamically populated -->
+          </div>
+        </section>
+
+        <!-- 9. FOCUS JOURNAL VIEW -->
+        <section class="app-view" id="view-journal">
+          <div class="card" style="margin-bottom: 24px;">
+            <div class="card-header">
+              <div class="card-title"><i data-lucide="edit-3"></i> Post-Study Reflection</div>
+            </div>
+            <form id="new-journal-form">
+              <div class="grid-cols-2">
+                <div class="form-group">
+                  <label class="form-label">What did you study?</label>
+                  <input type="text" class="form-input" id="journal-studied-input" placeholder="e.g. Chapter 4 - Graph Algorithms" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Self-Reported Focus Quality (1 to 5)</label>
+                  <select class="form-select" id="journal-rating-select">
+                    <option value="5">★★★★★ - Optimal Flow</option>
+                    <option value="4" selected>★★★★☆ - Good Concentration</option>
+                    <option value="3">★★★☆☆ - Moderate Distractions</option>
+                    <option value="2">★★☆☆☆ - Frequent Interruptions</option>
+                    <option value="1">★☆☆☆☆ - Severe Fatigue / Distracted</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid-cols-2">
+                <div class="form-group">
+                  <label class="form-label">What concrete tasks were completed?</label>
+                  <input type="text" class="form-input" id="journal-completed-input" placeholder="Solved 3 practice problems">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">What interruptions or obstacles did you face?</label>
+                  <input type="text" class="form-input" id="journal-interruptions-input" placeholder="Phone notifications, tab switching">
+                </div>
+              </div>
+
+              <div class="grid-cols-2">
+                <div class="form-group">
+                  <label class="form-label">Key Learning or Insight</label>
+                  <input type="text" class="form-input" id="journal-learnings-input" placeholder="Core formula, algorithm insight">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Improvement Target for Next Session</label>
+                  <input type="text" class="form-input" id="journal-goal-input" placeholder="Put phone across the room before starting">
+                </div>
+              </div>
+
+              <div style="display: flex; justify-content: flex-end;">
+                <button type="submit" class="btn btn-primary">Save Reflection</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Entries List & Search -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><i data-lucide="book-open"></i> Reflection Archive</div>
+              <input type="text" class="form-input" id="journal-search-input" placeholder="Search entries..." style="width: 200px;">
+            </div>
+            <div id="journal-entries-container">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+        </section>
+
+        <!-- 10. SETTINGS & PRIVACY VIEW -->
+        <section class="app-view" id="view-settings">
+          <div class="card" style="margin-bottom: 20px;">
+            <div class="card-header">
+              <div class="card-title"><i data-lucide="user"></i> General Preferences</div>
+            </div>
+            <div class="grid-cols-2">
+              <div class="form-group">
+                <label class="form-label">Theme</label>
+                <select class="form-select" id="settings-theme-select">
+                  <option value="light">Light (Clean Warm White)</option>
+                  <option value="dark">Dark (Slate Contrast)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Default Study Session Duration (Minutes)</label>
+                <input type="number" class="form-input" id="settings-focus-dur-input" value="25" min="5" max="180">
+              </div>
+            </div>
+            <div class="grid-cols-2">
+              <div class="form-group">
+                <label class="form-label">Default Break Duration (Minutes)</label>
+                <input type="number" class="form-input" id="settings-break-dur-input" value="5" min="1" max="60">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Alert Cooldown Window (Seconds)</label>
+                <input type="number" class="form-input" id="settings-cooldown-input" value="60" min="15" max="300">
+              </div>
+            </div>
+            <button class="btn btn-primary" id="save-general-settings-btn">Save General Settings</button>
+          </div>
+
+          <div class="card" style="margin-bottom: 20px;">
+            <div class="card-header">
+              <div class="card-title"><i data-lucide="shield"></i> Privacy & Monitoring Controls</div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px;">
+              <label style="display: flex; align-items: center; gap: 10px; font-size: 0.85rem; cursor: pointer;">
+                <input type="checkbox" id="settings-webcam-check" checked>
+                <span>Allow Optical Engagement Analysis (Video processed in-memory only, never saved)</span>
+              </label>
+              <label style="display: flex; align-items: center; gap: 10px; font-size: 0.85rem; cursor: pointer;">
+                <input type="checkbox" id="settings-window-check" checked>
+                <span>Enable Desktop Active Window Categorization</span>
+              </label>
+              <label style="display: flex; align-items: center; gap: 10px; font-size: 0.85rem; cursor: pointer;">
+                <input type="checkbox" id="settings-sound-check" checked>
+                <span>Play Attention-Grab Audio Chime on Distraction Alert</span>
+              </label>
+            </div>
+            <div class="form-group" style="max-width: 300px; margin-bottom: 16px;">
+              <label class="form-label">Detection Sensitivity</label>
+              <select class="form-select" id="settings-sensitivity-select">
+                <option value="low">Low (Fewer alerts, high persistence required)</option>
+                <option value="medium" selected>Medium (Balanced)</option>
+                <option value="high">High (Immediate responsiveness)</option>
+              </select>
+            </div>
+            <button class="btn btn-primary" id="save-monitoring-settings-btn">Save Monitoring Preferences</button>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><i data-lucide="download"></i> Data Ownership & Academic Reports</div>
+            </div>
+            <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+              <!-- Problem 5 Fix: PDF Report Button -->
+              <button class="btn btn-primary" id="export-pdf-report-btn">
+                <i data-lucide="file-text"></i> Download PDF Study Report
+              </button>
+              <button class="btn btn-outline" id="export-data-btn">
+                <i data-lucide="download"></i> Export Raw JSON Data
+              </button>
+              <button class="btn btn-danger" id="delete-account-btn">
+                <i data-lucide="trash-2"></i> Delete Account & Wipe Data
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 11. SUPERVISOR & ADMIN ALERTS VIEW -->
+        <section class="app-view" id="view-admin">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <div>
+              <h2 style="font-size: 1.25rem; font-weight: 700; color: var(--text-primary);">Supervisor & Admin Alert Center</h2>
+              <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 2px;">Real-time stream of distraction alarms, hard app block events, and voice distractions.</p>
+            </div>
+            <div style="display: flex; gap: 10px;">
+              <button class="btn btn-outline" id="send-test-admin-alert-btn" type="button">
+                <i data-lucide="bell-ring"></i> Send Test Alert
+              </button>
+              <button class="btn btn-outline" id="refresh-admin-alerts-btn" type="button">
+                <i data-lucide="refresh-cw"></i> Refresh
+              </button>
+            </div>
+          </div>
+
+          <div class="grid-cols-3" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px;">
+            <div class="metric-box">
+              <div class="metric-label">Total Alerts Logged</div>
+              <div class="metric-value" id="admin-stat-total-alerts">0</div>
+              <div class="metric-sub">Distraction incidents detected</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Unacknowledged Incidents</div>
+              <div class="metric-value" id="admin-stat-unack-alerts" style="color: var(--danger);">0</div>
+              <div class="metric-sub">Requiring attention</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Monitored Students</div>
+              <div class="metric-value" id="admin-stat-monitored">1</div>
+              <div class="metric-sub">Active profiles enrolled</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><i data-lucide="shield-alert"></i> Incident Dispatch Log</div>
+            </div>
+            <div class="table-container">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Timestamp</th>
+                    <th>Student</th>
+                    <th>Category</th>
+                    <th>Severity</th>
+                    <th>Details / Message</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-alerts-table-body">
+                  <tr>
+                    <td colspan="7" style="text-align: center; color: var(--text-muted); padding: 24px;">No admin alerts recorded yet.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ADD SUBJECT MODAL (Problem 6 Fix) -->
+  <div class="modal-backdrop" id="add-subject-modal">
+    <div class="modal-dialog">
+      <h2 class="modal-title" style="display: flex; align-items: center; gap: 8px;">
+        <i data-lucide="book-plus" style="color: var(--accent); width: 20px;"></i>
+        Add New Study Subject
+      </h2>
+      <div class="modal-body">Create a new course or subject to organize your study sprints, tasks, and planner.</div>
+      <form id="add-subject-form">
+        <div class="form-group">
+          <label class="form-label">Subject Name</label>
+          <input type="text" class="form-input" id="new-subject-name" placeholder="e.g. Biology, Modern History, Organic Chemistry" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Color Identifier</label>
+          <div style="display: flex; gap: 12px; margin-top: 6px;">
+            <label style="cursor: pointer;"><input type="radio" name="subj-color" value="#4f46e5" checked> <span style="display: inline-block; width: 22px; height: 22px; background: #4f46e5; border-radius: 4px; vertical-align: middle;"></span></label>
+            <label style="cursor: pointer;"><input type="radio" name="subj-color" value="#06b6d4"> <span style="display: inline-block; width: 22px; height: 22px; background: #06b6d4; border-radius: 4px; vertical-align: middle;"></span></label>
+            <label style="cursor: pointer;"><input type="radio" name="subj-color" value="#10b981"> <span style="display: inline-block; width: 22px; height: 22px; background: #10b981; border-radius: 4px; vertical-align: middle;"></span></label>
+            <label style="cursor: pointer;"><input type="radio" name="subj-color" value="#f59e0b"> <span style="display: inline-block; width: 22px; height: 22px; background: #f59e0b; border-radius: 4px; vertical-align: middle;"></span></label>
+            <label style="cursor: pointer;"><input type="radio" name="subj-color" value="#ec4899"> <span style="display: inline-block; width: 22px; height: 22px; background: #ec4899; border-radius: 4px; vertical-align: middle;"></span></label>
+            <label style="cursor: pointer;"><input type="radio" name="subj-color" value="#8b5cf6"> <span style="display: inline-block; width: 22px; height: 22px; background: #8b5cf6; border-radius: 4px; vertical-align: middle;"></span></label>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Description (Optional)</label>
+          <input type="text" class="form-input" id="new-subject-desc" placeholder="Core coursework, lab topics, or exams">
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px;">
+          <button type="button" class="btn btn-outline" onclick="document.getElementById('add-subject-modal').classList.remove('active')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create Subject</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- AUTHENTICATION MODAL -->
+  <div class="modal-backdrop" id="auth-modal">
+    <div class="modal-dialog">
+      <!-- Login Card -->
+      <div id="login-card-section">
+        <h2 class="modal-title">Sign in to FocusLearn AI</h2>
+        <div class="modal-body">Enter your student credentials to access your personalized study dashboard.</div>
+        <form id="login-form">
+          <div class="form-group">
+            <label class="form-label">Email or Username</label>
+            <input type="text" class="form-input" id="login-identity" placeholder="name@domain.edu" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <input type="password" class="form-input" id="login-password" placeholder="••••••••" required>
+          </div>
+          <div style="display: flex; gap: 10px; margin-top: 16px;">
+            <button type="submit" class="btn btn-primary" style="flex: 1;">Sign In</button>
+            <button type="button" class="btn btn-secondary" id="demo-login-btn">Quick Demo Account</button>
+          </div>
+        </form>
+        <div style="margin-top: 14px; text-align: center; font-size: 0.8rem; color: var(--text-muted);">
+          Don't have an account? <a href="#" id="switch-to-register" style="color: var(--accent); font-weight: 500;">Register here</a>
+        </div>
+      </div>
+
+      <!-- Register Card -->
+      <div id="register-card-section" style="display: none;">
+        <h2 class="modal-title">Create Student Account</h2>
+        <div class="modal-body">Start tracking your study habits and focus recovery today.</div>
+        <form id="register-form">
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input type="text" class="form-input" id="reg-name" placeholder="Alex Mercer" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-input" id="reg-email" placeholder="alex@university.edu" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Username</label>
+            <input type="text" class="form-input" id="reg-username" placeholder="alexmercer" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password (min 6 chars)</label>
+            <input type="password" class="form-input" id="reg-password" placeholder="••••••••" required minlength="6">
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 12px;">Complete Registration</button>
+        </form>
+        <div style="margin-top: 14px; text-align: center; font-size: 0.8rem; color: var(--text-muted);">
+          Already registered? <a href="#" id="switch-to-login" style="color: var(--accent); font-weight: 500;">Sign in</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOCUS RECOVERY COACH MODAL -->
+  <div class="modal-backdrop" id="coach-modal">
+    <div class="modal-dialog">
+      <h2 class="modal-title" style="display: flex; align-items: center; gap: 8px;">
+        <i data-lucide="sparkles" style="color: var(--accent); width: 20px;"></i>
+        Focus Recovery Coach
+      </h2>
+      <div class="modal-body" id="coach-modal-alert-msg">
+        What is making it difficult to continue studying right now?
+      </div>
+
+      <div class="coach-options-list" id="coach-options-list">
+        <button class="coach-opt-btn" data-reason="I got distracted">
+          <strong>I got distracted</strong>
+          <div style="font-size: 0.75rem; color: var(--text-muted);">Mind wandered, checked phone or unrelated tabs</div>
+        </button>
+        <button class="coach-opt-btn" data-reason="The topic is difficult">
+          <strong>The topic is difficult</strong>
+          <div style="font-size: 0.75rem; color: var(--text-muted);">Stuck on a challenging formula or concept</div>
+        </button>
+        <button class="coach-opt-btn" data-reason="I feel tired">
+          <strong>I feel tired</strong>
+          <div style="font-size: 0.75rem; color: var(--text-muted);">Cognitive fatigue or eye strain</div>
+        </button>
+        <button class="coach-opt-btn" data-reason="I was thinking about the problem">
+          <strong>I was thinking about the problem</strong>
+          <div style="font-size: 0.75rem; color: var(--text-muted);">Looking away for internal contemplation</div>
+        </button>
+        <button class="coach-opt-btn" data-reason="Something interrupted me">
+          <strong>Something interrupted me</strong>
+          <div style="font-size: 0.75rem; color: var(--text-muted);">External person, call, or door knock</div>
+        </button>
+        <button class="coach-opt-btn" data-reason="I need a break">
+          <strong>I need a break</strong>
+          <div style="font-size: 0.75rem; color: var(--text-muted);">Ready to step away for a few minutes</div>
+        </button>
+      </div>
+
+      <!-- Guidance Card -->
+      <div id="coach-guidance-card" style="display: none; background: var(--bg-hover); padding: 14px; border-radius: var(--radius-md); margin-bottom: 16px;">
+        <div id="coach-guidance-title" style="font-weight: 600; font-size: 0.9rem; color: var(--text-primary); margin-bottom: 6px;"></div>
+        <div id="coach-guidance-body" style="font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 12px; line-height: 1.5;"></div>
+        <button class="btn btn-primary btn-sm" id="coach-guidance-action-btn">Resume Study</button>
+      </div>
+
+      <div style="display: flex; justify-content: flex-end;">
+        <button class="btn btn-outline btn-sm" id="coach-close-modal-btn">Dismiss</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- END SESSION CONFIRMATION MODAL -->
+  <div class="modal-backdrop" id="end-session-modal">
+    <div class="modal-dialog">
+      <h2 class="modal-title">Complete Study Session</h2>
+      <div class="modal-body">Record your reflection notes and rate your focus level for this session.</div>
+      
+      <div class="form-group">
+        <label class="form-label">Self-Reported Focus Quality (1 to 5)</label>
+        <select class="form-select" id="session-focus-rating">
+          <option value="5">5 - Excellent Concentration</option>
+          <option value="4" selected>4 - Good Flow</option>
+          <option value="3">3 - Moderate</option>
+          <option value="2">2 - Distracted</option>
+          <option value="1">1 - Difficult to Focus</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Session Notes (Optional)</label>
+        <textarea class="form-textarea" id="session-end-notes" placeholder="What key concepts did you cover?"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label style="display: flex; align-items: center; gap: 8px; font-size: 0.82rem; cursor: pointer;">
+          <input type="checkbox" id="mark-task-done-check">
+          <span>Mark associated study task as completed</span>
+        </label>
+      </div>
+
+      <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px;">
+        <button class="btn btn-outline" onclick="document.getElementById('end-session-modal').classList.remove('active')">Cancel</button>
+        <button class="btn btn-primary" id="confirm-end-session-btn">Save Session</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DEEP FOCUS ONE-TIME PERMISSION MODAL -->
+  <div class="modal-overlay" id="deep-focus-permission-modal">
+    <div class="modal-dialog" style="max-width: 460px;">
+      <h2 class="modal-title" style="display: flex; align-items: center; gap: 8px;">
+        <i data-lucide="shield-alert" style="color: var(--primary);"></i>
+        Enable Strict Deep Focus Lock?
+      </h2>
+      <div class="modal-body" style="line-height: 1.55; margin-bottom: 16px;">
+        <p style="margin-bottom: 10px;">
+          When you start a Deep Focus sprint, FocusLearn AI will:
+        </p>
+        <ul style="padding-left: 20px; margin-bottom: 10px; color: var(--text-secondary); font-size: 0.85rem;">
+          <li>Enter <strong>Fullscreen Mode</strong> automatically.</li>
+          <li><strong>Block and minimize all other apps &amp; browser tabs</strong> (WhatsApp, YouTube, Games, etc.).</li>
+          <li>Keep you locked on FocusLearn AI until the timer reaches <strong>00:00</strong>.</li>
+        </ul>
+        <p style="font-size: 0.82rem; color: var(--text-muted);">
+          You only need to grant this permission once. You can change your sprint duration before clicking Start.
+        </p>
+      </div>
+      <div style="display: flex; justify-content: flex-end; gap: 10px;">
+        <button class="btn btn-outline" id="deny-deep-focus-perm-btn">Cancel</button>
+        <button class="btn btn-primary" id="grant-deep-focus-perm-btn">
+          <i data-lucide="lock"></i> Allow &amp; Enter Deep Focus
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DEEP FOCUS FULLSCREEN OVERLAY (Locked Focus Mode) -->
+  <div class="deep-focus-overlay" id="deep-focus-overlay">
+    <div style="text-align: center; max-width: 600px;">
+      <span class="badge badge-success" style="font-size: 0.85rem; padding: 4px 12px; margin-bottom: 16px;">Deep Focus Sanctuary</span>
+      <div class="timer-countdown" id="deep-timer-display" style="font-size: 6rem; margin: 20px 0;">25:00</div>
+      
+      <p id="deep-focus-desc" style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 20px;">
+        Strict distraction barrier active. All external apps and websites are blocked until the sprint finishes.
+      </p>
+
+      <div id="deep-fullscreen-relock-banner" style="display: none; background: rgba(245, 158, 11, 0.15); border: 1px solid rgba(245, 158, 11, 0.45); border-radius: var(--radius-sm); padding: 10px 14px; margin-bottom: 20px; color: #f59e0b; font-size: 0.85rem; cursor: pointer;">
+        🔒 Fullscreen was exited. <strong>Click anywhere</strong> to return to Fullscreen Lock until the timer finishes.
+      </div>
+
+      <!-- Sprint Duration Setting in Deep Focus -->
+      <div id="deep-duration-container" style="display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 24px;">
+        <label style="font-size: 0.9rem; color: var(--text-secondary);">Sprint Duration:</label>
+        <input type="number" class="form-input" id="deep-duration-input" value="25" min="1" max="180" style="width: 80px; text-align: center; padding: 6px; font-size: 1rem; font-weight: 600;">
+        <span style="font-size: 0.9rem; color: var(--text-secondary);">Minutes</span>
+      </div>
+
+      <!-- Deep Focus Functional Controls -->
+      <div style="display: flex; gap: 12px; justify-content: center; margin-bottom: 24px;">
+        <button class="btn btn-primary" id="deep-start-btn" style="padding: 10px 24px; font-size: 0.95rem;">
+          <i data-lucide="play"></i> Start Focus Sprint
+        </button>
+        <button class="btn btn-secondary" id="deep-pause-btn" style="display: none; padding: 10px 20px;">
+          <i data-lucide="pause"></i> Pause
+        </button>
+        <button class="btn btn-danger" id="deep-end-btn" style="display: none; padding: 10px 20px;">
+          <i data-lucide="square"></i> Complete Session
+        </button>
+      </div>
+
+      <!-- Exit Button (Only visible before starting or after sprint finishes; strictly hidden once started) -->
+      <button class="btn btn-outline" id="exit-deep-focus-btn">
+        <i data-lucide="minimize-2"></i> Exit Deep Focus (ESC)
+      </button>
+
+      <div id="deep-completed-banner" style="display: none; background: rgba(34, 197, 94, 0.15); border: 1px solid rgba(34, 197, 94, 0.4); border-radius: var(--radius-sm); padding: 12px; margin-top: 16px; color: #22c55e;">
+        <strong>🎉 Deep Focus Sprint Completed!</strong> You stayed focused for the entire duration without leaving.
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- SCRIPTS -->
+  <script src="js/api.js"></script>
+  <script src="js/session.js"></script>
+  <script src="js/monitoring.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/coach.js"></script>
+  <script src="js/planner.js"></script>
+  <script src="js/analytics.js"></script>
+  <script src="js/journal.js"></script>
+  <script src="js/achievements.js"></script>
+  <script src="js/settings.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

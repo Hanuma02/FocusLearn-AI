@@ -1,0 +1,27 @@
+# FocusLearn AI Dependencies
+Flask>=3.0.0
+flask-cors>=4.0.0
+Flask-SQLAlchemy>=3.1.0
+SQLAlchemy>=2.0.0
+Werkzeug>=3.0.0
+python-dotenv>=1.0.0
+gunicorn>=21.2.0; sys_platform != 'win32'
+
+# Scientific & Data Analysis
+numpy>=1.26.0
+pandas>=2.1.0
+scikit-learn>=1.4.0
+
+# Computer Vision & Desktop Monitoring
+opencv-python>=4.9.0
+pillow>=10.2.0
+psutil>=5.9.0
+pywin32>=306; sys_platform == 'win32'
+
+# AI / Deep Learning (Optional / Pluggable)
+# Note: In environments where heavy packages are installed separately,
+# FocusLearn AI's modular AI engine automatically detects and uses them,
+# or utilizes robust mathematical / computer-vision heuristics (EAR, head pose geometry).
+# tensorflow>=2.16.0
+# mediapipe>=0.10.0
+# ultralytics>=8.1.0

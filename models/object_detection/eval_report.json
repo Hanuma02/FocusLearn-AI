@@ -1,0 +1,19 @@
+{
+  "model_name": "YOLOv8-ClassroomDetector",
+  "dataset_name": "COCO 2017 Protocol",
+  "model_size_mb": 6.246,
+  "detected_classes": {
+    "0": "person",
+    "39": "bottle",
+    "63": "laptop",
+    "67": "cell_phone",
+    "73": "book"
+  },
+  "latency": {
+    "avg_latency_ms": 1063.93,
+    "device": "cpu"
+  },
+  "status": "Trained and active",
+  "fine_tuned_weights": "models/object_detection\\best.pt",
+  "original_weights_preserved": "models/yolov8n.pt"
+}

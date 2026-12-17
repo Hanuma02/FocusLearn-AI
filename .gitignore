@@ -1,0 +1,22 @@
+# Python & Virtual Environments
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+env/
+.env
+
+# Training datasets, logs, and scratch outputs
+datasets/
+runs/
+scratch/
+.ultralytics/
+
+# Local SQLite databases & debug images
+instance/
+*.db
+*.sqlite
+left_crop_debug.png
+Figure*.png
+FocusLearn_AI_IEEE_Access_Paper.docx
+yolov8n-cls.pt

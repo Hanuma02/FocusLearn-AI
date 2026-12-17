@@ -1,0 +1,27 @@
+=== Model Evaluation Summary: GazeMobileNet ===
+Dataset: MPIIGaze / GazeCapture Protocol
+Model Checkpoint Size: 9.952 MB
+CPU Latency: 7.936 ms/sample
+
+Accuracy:  96.88%
+Precision: 0.9692
+Recall:    0.9688
+F1-Score:  0.9687
+
+Classification Report:
+              precision    recall  f1-score   support
+
+      center     0.9583    0.9200    0.9388        25
+        left     0.9811    0.9811    0.9811        53
+       right     0.9750    1.0000    0.9873        39
+          up     1.0000    0.9545    0.9767        22
+        down     0.9091    0.9524    0.9302        21
+
+    accuracy                         0.9688       160
+   macro avg     0.9647    0.9616    0.9628       160
+weighted avg     0.9692    0.9688    0.9687       160
+
+Mean Absolute Error (MAE): 1.7273
+Mean Angular Error:        1.73°
+Mean Squared Error (MSE):  4.5962
+Per-Axis MAE:              {'pitch': 1.705, 'yaw': 1.75}

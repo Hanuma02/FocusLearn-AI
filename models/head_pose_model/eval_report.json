@@ -1,0 +1,111 @@
+{
+  "model_name": "HeadPoseMobileNet",
+  "dataset_name": "300W-LP / AFLW2000-3D Protocol",
+  "model_size_mb": 9.953,
+  "latency": {
+    "avg_latency_ms": 10.82,
+    "std_latency_ms": 1.465,
+    "device": "cpu"
+  },
+  "classification": {
+    "accuracy": 0.9267,
+    "precision": 0.9334,
+    "recall": 0.9267,
+    "f1_score": 0.9217,
+    "confusion_matrix": [
+      [
+        15,
+        3,
+        6,
+        0,
+        0
+      ],
+      [
+        0,
+        45,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        44,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        22,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        13
+      ]
+    ],
+    "classification_report": {
+      "facing_forward": {
+        "precision": 1.0,
+        "recall": 0.625,
+        "f1-score": 0.7692307692307693,
+        "support": 24.0
+      },
+      "looking_left": {
+        "precision": 0.9375,
+        "recall": 1.0,
+        "f1-score": 0.967741935483871,
+        "support": 45.0
+      },
+      "looking_right": {
+        "precision": 0.8627450980392157,
+        "recall": 0.9777777777777777,
+        "f1-score": 0.9166666666666666,
+        "support": 45.0
+      },
+      "looking_up": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 22.0
+      },
+      "looking_down": {
+        "precision": 0.9285714285714286,
+        "recall": 0.9285714285714286,
+        "f1-score": 0.9285714285714286,
+        "support": 14.0
+      },
+      "accuracy": 0.9266666666666666,
+      "macro avg": {
+        "precision": 0.9457633053221288,
+        "recall": 0.9062698412698413,
+        "f1-score": 0.916442159990547,
+        "support": 150.0
+      },
+      "weighted avg": {
+        "precision": 0.933406862745098,
+        "recall": 0.9266666666666666,
+        "f1-score": 0.9217328370554178,
+        "support": 150.0
+      }
+    },
+    "classification_report_text": "                precision    recall  f1-score   support\n\nfacing_forward     1.0000    0.6250    0.7692        24\n  looking_left     0.9375    1.0000    0.9677        45\n looking_right     0.8627    0.9778    0.9167        45\n    looking_up     1.0000    1.0000    1.0000        22\n  looking_down     0.9286    0.9286    0.9286        14\n\n      accuracy                         0.9267       150\n     macro avg     0.9458    0.9063    0.9164       150\n  weighted avg     0.9334    0.9267    0.9217       150\n"
+  },
+  "regression": {
+    "mae": 3.6379,
+    "mse": 28.7122,
+    "mean_angular_error_deg": 3.638,
+    "per_axis_mae": {
+      "yaw": 1.9,
+      "pitch": 1.212,
+      "roll": 7.801
+    }
+  },
+  "training_epochs": 6,
+  "subject_independent": true
+}

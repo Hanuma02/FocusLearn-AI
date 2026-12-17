@@ -1,0 +1,15 @@
+{
+  "name": "focuslearn-ai-desktop",
+  "version": "1.0.0",
+  "description": "FocusLearn AI - Intelligent Student Focus & Productivity Desktop App",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "keywords": ["student", "productivity", "focus", "ai", "study"],
+  "author": "FocusLearn AI Team",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^28.2.0"
+  }
+}

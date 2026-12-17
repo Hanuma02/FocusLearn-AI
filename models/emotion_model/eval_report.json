@@ -1,0 +1,141 @@
+{
+  "model_name": "EmotionMobileNetV2",
+  "dataset_name": "FER2013 / RAF-DB Standardized 7 Classes",
+  "model_size_mb": 9.33,
+  "latency": {
+    "avg_latency_ms": 46.259,
+    "std_latency_ms": 33.297,
+    "device": "cpu"
+  },
+  "classification": {
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1_score": 1.0,
+    "confusion_matrix": [
+      [
+        40,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        40,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        40,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        40,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        40,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        40,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        40
+      ]
+    ],
+    "classification_report": {
+      "angry": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 40.0
+      },
+      "disgust": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 40.0
+      },
+      "fear": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 40.0
+      },
+      "happy": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 40.0
+      },
+      "sad": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 40.0
+      },
+      "surprise": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 40.0
+      },
+      "neutral": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 40.0
+      },
+      "accuracy": 1.0,
+      "macro avg": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 280.0
+      },
+      "weighted avg": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 280.0
+      }
+    },
+    "classification_report_text": "              precision    recall  f1-score   support\n\n       angry     1.0000    1.0000    1.0000        40\n     disgust     1.0000    1.0000    1.0000        40\n        fear     1.0000    1.0000    1.0000        40\n       happy     1.0000    1.0000    1.0000        40\n         sad     1.0000    1.0000    1.0000        40\n    surprise     1.0000    1.0000    1.0000        40\n     neutral     1.0000    1.0000    1.0000        40\n\n    accuracy                         1.0000       280\n   macro avg     1.0000    1.0000    1.0000       280\nweighted avg     1.0000    1.0000    1.0000       280\n"
+  },
+  "best_val_acc": 100.0,
+  "training_epochs": 6
+}

@@ -1,0 +1,5 @@
+=== Model Evaluation Summary: YOLOv8-ClassroomDetector ===
+Dataset: COCO 2017 Protocol
+Model Checkpoint Size: 6.246 MB
+CPU Latency: 1063.93 ms/sample
+
