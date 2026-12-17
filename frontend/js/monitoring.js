@@ -15,6 +15,15 @@ const MonitoringManager = {
   isProcessingFrame: false,
   lastAlertTimestamp: 0,
   alertCooldownMs: 3000, // Cooldown between consecutive distraction alerts (prevents rapid alert spam)
+  lastNonStudyAlertTimestamp: 0,
+
+  requestNotificationPermission() {
+    if (window.Notification && Notification.permission === 'default') {
+      try {
+        Notification.requestPermission().catch(() => {});
+      } catch (e) {}
+    }
+  },
 
   async init() {
     this.videoElement = document.getElementById('webcam-video');
@@ -102,6 +111,7 @@ const MonitoringManager = {
   },
 
   async toggleCamera() {
+    this.requestNotificationPermission();
     if (this.isCameraActive) {
       this.stopCamera();
     } else {
@@ -380,10 +390,12 @@ const MonitoringManager = {
     }
 
     // 8. Handle Distraction Warning & Audio Chime (Debounced to prevent alert flooding)
-    const hasActiveSession = Boolean(window.SessionManager && window.SessionManager.activeSession);
+    const hasActiveSession = Boolean(window.SessionManager && window.SessionManager.activeSession && window.SessionManager.mode === 'focus' && !window.SessionManager.isPaused);
     const isDeepFocus = Boolean(document.getElementById('deep-focus-overlay')?.classList.contains('active'));
     const isHostSite = (desktop.window_title || '').toLowerCase().includes('focuslearn') || (desktop.window_title || '').includes('127.0.0.1');
     const isDistractingApp = desktop.is_blacklisted || evaluation.indicator_type === 'distracting_application';
+    const isApprovedStudyApp = desktop.category === 'STUDY' || isHostSite;
+    const hasLocalWindowInfo = Boolean(desktop.process_name && desktop.process_name !== 'unknown');
 
     // Immediate alert triggers whenever a restricted application is active (e.g. Deadshot, games) OR during an active study session
     if ((evaluation.alert_required || isDistractingApp) && (isDistractingApp || hasActiveSession || isDeepFocus)) {
@@ -397,7 +409,34 @@ const MonitoringManager = {
           this.handleDistractionAlert(evaluation, desktop);
         }
       }
+    } else if (hasActiveSession && hasLocalWindowInfo && !isApprovedStudyApp && !document.hasFocus()) {
+      // User switched to another non-study app or tab during an active study session
+      const now = Date.now();
+      if (now - this.lastNonStudyAlertTimestamp >= 12000) {
+        this.lastNonStudyAlertTimestamp = now;
+        this.lastAlertTimestamp = now;
+        const appDesc = desktop.window_title ? `${desktop.process_name} (${desktop.window_title.slice(0, 30)})` : desktop.process_name;
+        this.playAlertChime();
+        this.handleDistractionAlert({
+          indicator_type: 'off_task_window',
+          alert_message: `Study Session Active: You switched to [${appDesc}]. Return to your study materials!`
+        }, desktop);
+      }
     }
+  },
+
+  sendTabLeaveAlert() {
+    const now = Date.now();
+    if (now - this.lastNonStudyAlertTimestamp < 12000 || now - this.lastAlertTimestamp < this.alertCooldownMs) {
+      return;
+    }
+    this.lastNonStudyAlertTimestamp = now;
+    this.lastAlertTimestamp = now;
+    this.playAlertChime();
+    this.handleDistractionAlert({
+      indicator_type: 'tab_switch',
+      alert_message: 'Study Session Active: You left the FocusLearn tab. Stay focused on your study session!'
+    });
   },
 
   handleDistractionAlert(evaluation, desktop = {}) {
@@ -407,11 +446,12 @@ const MonitoringManager = {
     // Desktop notification to alert user even when on another browser tab (e.g. playing Deadshot)
     if (window.Notification && Notification.permission === 'granted') {
       try {
-        new Notification('FocusLearn AI - Distraction Warning', {
+        new Notification('FocusLearn AI - Study Focus Alert', {
           body: msg,
           icon: '/favicon.ico',
-          tag: 'focuslearn-distraction', // Ensures new alert replaces the old one instead of stacking!
-          renotify: false,
+          tag: 'focuslearn-distraction',
+          renotify: true,
+          requireInteraction: false,
           silent: false
         });
       } catch (e) {}

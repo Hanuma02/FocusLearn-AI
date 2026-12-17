@@ -18,6 +18,7 @@ const SessionManager = {
   breakOvertimeSeconds: 0,
   awayFromWebsiteSeconds: 0,
   isOutsideWebsite: false,
+  tabLeaveTimer: null,
 
   async init() {
     this.bindEvents();
@@ -53,8 +54,26 @@ const SessionManager = {
   },
 
   setupWebsiteVisibilityTracker() {
+    const scheduleAwayAlert = () => {
+      clearTimeout(this.tabLeaveTimer);
+      if (this.activeSession && this.mode === 'focus' && !this.isPaused && !this.isDeepFocusRunning) {
+        this.tabLeaveTimer = setTimeout(() => {
+          if (this.isOutsideWebsite && this.activeSession && this.mode === 'focus' && !this.isPaused) {
+            if (window.MonitoringManager && typeof window.MonitoringManager.sendTabLeaveAlert === 'function') {
+              window.MonitoringManager.sendTabLeaveAlert();
+            }
+          }
+        }, 2500);
+      }
+    };
+
     document.addEventListener('visibilitychange', () => {
       this.isOutsideWebsite = document.hidden;
+      if (!document.hidden) {
+        clearTimeout(this.tabLeaveTimer);
+      } else {
+        scheduleAwayAlert();
+      }
       if (!document.hidden && this.isBreakOverdue) {
         const awayMins = Math.floor(this.awayFromWebsiteSeconds / 60);
         const awaySecs = this.awayFromWebsiteSeconds % 60;
@@ -71,6 +90,7 @@ const SessionManager = {
 
     window.addEventListener('blur', () => {
       this.isOutsideWebsite = true;
+      scheduleAwayAlert();
       if (this.isDeepFocusRunning) {
         if (window.MonitoringManager && typeof window.MonitoringManager.playAlertChime === 'function') {
           window.MonitoringManager.playAlertChime();
@@ -80,6 +100,7 @@ const SessionManager = {
 
     window.addEventListener('focus', () => {
       this.isOutsideWebsite = false;
+      clearTimeout(this.tabLeaveTimer);
     });
   },
 
@@ -256,6 +277,22 @@ const SessionManager = {
 
   async startSession() {
     const isDeepOverlay = document.getElementById('deep-focus-overlay')?.classList.contains('active') || false;
+
+    // Request browser notification permission & unlock audio context synchronously inside user click
+    if (window.MonitoringManager) {
+      if (typeof window.MonitoringManager.requestNotificationPermission === 'function') {
+        window.MonitoringManager.requestNotificationPermission();
+      }
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx && !window.MonitoringManager.audioContext) {
+          window.MonitoringManager.audioContext = new AudioCtx();
+        }
+        if (window.MonitoringManager.audioContext && window.MonitoringManager.audioContext.state === 'suspended') {
+          window.MonitoringManager.audioContext.resume().catch(() => {});
+        }
+      } catch (e) {}
+    }
 
     // Must call requestFullscreen synchronously inside user click gesture (before any await)
     if (isDeepOverlay && document.documentElement.requestFullscreen && !document.fullscreenElement) {
