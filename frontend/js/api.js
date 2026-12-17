@@ -4,7 +4,7 @@
 const API = {
   baseUrl: (window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost')
     ? '/api'
-    : (window.FOCUSLEARN_API_URL || 'https://focuslearn-ai.onrender.com/api'),
+    : (window.FOCUSLEARN_API_URL || 'https://focuslearn-ai-1.onrender.com/api'),
 
   getToken() {
     return localStorage.getItem('focuslearn_token') || '';
